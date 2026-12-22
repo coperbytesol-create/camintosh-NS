@@ -47,8 +47,26 @@ small{display:block;font-size:.85rem}
 .logo{align-items:center}
 .logo img{border-radius:8px}
 </style>
+<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+</script>
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W85CK2R8');
+</script>
+<!-- End Google Tag Manager -->
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W85CK2R8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="top">
@@ -65,7 +83,7 @@ small{display:block;font-size:.85rem}
   <main id="main" class="wrap">
     <h1>Always available private smart best friend.</h1>
     <p class="lede">A mac inspired desktop companion with CamiAI and CamiOS.</p>
-    <a class="btn" href="#news"><b>Buy a Camintosh!</b></a>
+    <a class="btn" href="#news" id="buy-now-button"><b>Buy a Camintosh!</b></a>
     <figure class="stage">
       <svg viewBox="0 -10 360 350" role="img" aria-label="Concept drawing of Camintosh: a small upright retro desktop computer with a solar panel on top and a smiling screen">
         <ellipse cx="180" cy="318" rx="130" ry="14" fill="#08200f" opacity=".45"/>
@@ -133,6 +151,16 @@ small{display:block;font-size:.85rem}
   </div>
 </footer>
 <script>
+const buyNowButton=document.getElementById('buy-now-button');
+buyNowButton.addEventListener('click',()=>{
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({
+    event:'camintosh_buy_now_click',
+    button_text:'Buy a Camintosh!',
+    button_location:'hero',
+    destination:'#news'
+  });
+});
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',()=>{document.getElementById(a.dataset.open).open=true}));
 const form=document.getElementById('signup');
 form.addEventListener('submit',e=>{
@@ -141,12 +169,6 @@ form.addEventListener('submit',e=>{
     document.getElementById('status').textContent='Signup isn’t open yet. Please check back soon.';
   }
 });
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W85CK2R8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 </script>
 </body>
 </html>
