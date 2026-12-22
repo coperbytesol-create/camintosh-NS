@@ -141,8 +141,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2><label for="email">Get the news first</label></h2>
     <!-- Replace YOUR_USERNAME with your Buttondown username -->
-    <form id="signup" action="https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME" method="post">
-      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+    <form id="signup" action="https://buttondown.com/api/emails/embed-subscribe/camintosh" method="post">
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@camintosh.com" required>
       <button class="btn" type="submit">Subscribe</button>
     </form>
     <p id="status" role="status"></p>
@@ -164,7 +164,7 @@ buyNowButton.addEventListener('click',()=>{
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',()=>{document.getElementById(a.dataset.open).open=true}));
 const form=document.getElementById('signup');
 form.addEventListener('submit',e=>{
-  if(form.action.includes('YOUR_USERNAME')){
+  if(form.action.includes('')){
     e.preventDefault();
     document.getElementById('status').textContent='Signup isn’t open yet. Please check back soon.';
   }
